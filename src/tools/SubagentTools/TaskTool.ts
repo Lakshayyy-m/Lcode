@@ -77,15 +77,22 @@ type Subagent = {
   generate(options: { prompt: string }): Promise<{
     text: string;
     steps: readonly unknown[];
+    toolResults: ReadonlyArray<{
+      toolName: string;
+      input: unknown;
+      output: unknown;
+    }>;
   }>;
 };
 
 async function runSubagent(role: string, agent: Subagent, description: string) {
   try {
     console.error(`Running subagent ${role}\n`);
-    const { text, steps } = await agent.generate({ prompt: description });
+    const { text, steps, toolResults } = await agent.generate({
+      prompt: description,
+    });
     return text
-      ? `[${role}: ${steps.length} steps]\n${text}`
+      ? `[${role}: ${steps.length} steps, ${toolResults?.length} tool results]\n${text}\n${toolResults?.map((result) => `- ${result.toolName}: ${result.output}`).join("\n")}`
       : `(no response from ${role}).`;
   } catch (error: any) {
     return `${role} error: ${error.message}`;
