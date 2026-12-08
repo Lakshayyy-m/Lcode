@@ -13,6 +13,7 @@ import { createJustBashSandbox } from "./sandbox-just-bash.js";
 import type { SandboxLifecycle } from "./sanbox.js";
 import { addCacheControl } from "./cache.js";
 import createTaskTool from "./tools/SubagentTools/TaskTool.js";
+import createAskUserTool from "./tools/GeneralTools/AskUserTool.js";
 
 process.loadEnvFile();
 const cwd = resolve(process.cwd());
@@ -32,11 +33,7 @@ const TOOLS = {
   read: createReadTool(sandbox),
   grep: createGrepTool(sandbox),
   bash: createBashTool(sandbox, createApproval({ mode: "interactive" })),
-};
-
-const toolsWithTask = {
-  ...TOOLS,
-  task: createTaskTool(sandbox, { read: TOOLS.read, grep: TOOLS.grep }),
+  askUser: createAskUserTool(),
 };
 
 const agentsPath = join(cwd, "AGENTS.md");
@@ -59,6 +56,11 @@ function appendTokenUsage(
     `${stepNumber},${inputTokens ?? ""},${outputTokens ?? ""}\n`,
   );
 }
+
+const toolsWithTask = {
+  ...TOOLS,
+  task: createTaskTool(sandbox, { read: TOOLS.read, grep: TOOLS.grep }),
+};
 
 export const agent = new ToolLoopAgent({
   model: MODEL,
