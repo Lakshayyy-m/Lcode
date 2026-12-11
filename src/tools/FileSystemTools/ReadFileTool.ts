@@ -47,6 +47,5 @@ export default function createReadTool(sandbox: Sandbox) {
 
     USAGE: path is relative to working directory. offset and limit are optional.
       Output is capped at 500 lines.`,
-    name: "Read-Tool",
   });
 }

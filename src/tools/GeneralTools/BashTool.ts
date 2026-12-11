@@ -61,7 +61,6 @@ export default function createBashTool(
       - Check git status: command "git status"
       - Run a test suite: command "npm test"
     `,
-    name: "Bash Tool",
   });
 }
 

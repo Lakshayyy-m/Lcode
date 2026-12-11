@@ -8,8 +8,13 @@ export interface Sandbox {
     }>;
     stop(): Promise<void>;
     expiresAt?: number;
-    snapshot: Promise<{
+    snapshot?: Promise<{
         snapshotId: string;
     }>;
+}
+export interface SandboxLifecycle {
+    afterStart?(sandbox: Sandbox): Promise<void>;
+    beforeStop?(sandbox: Sandbox): Promise<void>;
+    onTimeout?(sandbox: Sandbox): Promise<void>;
 }
 //# sourceMappingURL=sanbox.d.ts.map

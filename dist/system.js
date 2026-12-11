@@ -35,6 +35,15 @@ export function buildSystemPrompt(ctx) {
     Scope your claims honestly. "Verification was limited because writes were blocked" is honest.
     "All tests pass" when you didn't run them is not.
     `);
+    instructions.push(`
+    # Handling Ambiguity
+    When the task is ambigous or has multiple valid approaches:
+    1. Search the code or docs to gather context first.
+    2. Use askUser to let the user choose. Do NOT guess.
+    3. Examples: "add auth" -> ask OAuth or JWT; "set up a db" -> ask Postgres or SQLite
+
+    Specific tasks (with file paths, line numbers, or precise instructions) do not need askUser. Act directly.
+    `);
     return instructions.join("\n");
 }
 //# sourceMappingURL=system.js.map

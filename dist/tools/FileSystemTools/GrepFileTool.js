@@ -16,8 +16,8 @@ const workingDir = resolve(process.argv[1] || process.cwd());
 export default function createGrepTool(sandbox) {
     return tool({
         execute: async ({ pattern, path, glob }) => {
-            console.log("Using Grep Tool------------------");
-            const pointOfInterest = resolve(workingDir, path || ".");
+            // console.log("Using Grep Tool------------------");
+            const pointOfInterest = resolve(sandbox.workingDirectory);
             const escapedPattern = pattern.replace(/'/g, `'\\''`);
             const escapedGlob = (glob || "*").replace(/'/g, `'\\''`);
             const cmd = `grep -rn --exclude-dir=node_modules --exclude-dir=.git --include='${escapedGlob}' -E '${escapedPattern}' '${pointOfInterest}' 2>/dev/null`;

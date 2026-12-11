@@ -12,9 +12,9 @@ const readToolSchema = z.object({
 export default function createReadTool(sandbox) {
     return tool({
         execute: async ({ path: filePath, offset, limit }) => {
-            console.log("Using Read Tool--------------------------");
-            const abs = resolve(workingDir, filePath);
-            const content = await sandbox.readFile(abs);
+            // console.log("Using Read Tool--------------------------");
+            const abs = resolve(sandbox.workingDirectory, filePath);
+            const content = await sandbox.readFile(filePath);
             let lines = content.split("\n");
             if (offset)
                 lines = lines.splice(offset - 1);
@@ -44,7 +44,6 @@ export default function createReadTool(sandbox) {
 
     USAGE: path is relative to working directory. offset and limit are optional.
       Output is capped at 500 lines.`,
-        name: "Read-Tool",
     });
 }
 //# sourceMappingURL=ReadFileTool.js.map

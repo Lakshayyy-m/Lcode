@@ -16,8 +16,14 @@ export default function createBashTool(sandbox, needsApproval) {
                 return `Blocked: "${command}" requires approval.`;
             }
             console.log("Command executed: ", command);
-            const { stdout } = await sandbox.exec(command);
-            return stdout || "(no output)";
+            const result = await sandbox.exec(command);
+            const MAX_BASH_CHARS = 5000;
+            const stdout = result.stdout || "(no output)";
+            const cappedStdout = stdout.length > MAX_BASH_CHARS
+                ? stdout.slice(-MAX_BASH_CHARS) +
+                    `\n... (truncated,. showing last ${MAX_BASH_CHARS} chars)`
+                : stdout;
+            return cappedStdout;
         },
         description: `
     Execute a shell command in the working directory.
@@ -38,7 +44,6 @@ export default function createBashTool(sandbox, needsApproval) {
       - Check git status: command "git status"
       - Run a test suite: command "npm test"
     `,
-        name: "Bash Tool",
     });
 }
 function isSafe(command, safePrefixes) {

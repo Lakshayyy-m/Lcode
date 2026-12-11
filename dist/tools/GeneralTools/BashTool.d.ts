@@ -33,13 +33,13 @@ export default function createBashTool(sandbox: Sandbox, needsApproval: (input: 
         input: {
             command: string;
         };
-        output: unknown;
+        output: string;
     }) => import("@ai-sdk/provider-utils").ToolResultOutput | PromiseLike<import("@ai-sdk/provider-utils").ToolResultOutput>;
 } & {
-    outputSchema?: import("ai").FlexibleSchema<unknown>;
+    outputSchema?: import("ai").FlexibleSchema<string>;
     execute: import("ai").ToolExecuteFunction<{
         command: string;
-    }, unknown, NoInfer<import("@ai-sdk/provider-utils").Context>>;
+    }, string, NoInfer<import("@ai-sdk/provider-utils").Context>>;
 } & {
     description?: string | ((options: {
         context: NoInfer<import("@ai-sdk/provider-utils").Context>;
@@ -60,7 +60,7 @@ export default function createBashTool(sandbox: Sandbox, needsApproval: (input: 
 } & {
     execute: import("ai").ToolExecuteFunction<{
         command: string;
-    }, unknown, NoInfer<import("@ai-sdk/provider-utils").Context>>;
+    }, string, NoInfer<import("@ai-sdk/provider-utils").Context>>;
 }) | ({
     deferLoading?: boolean;
     title?: string;
@@ -87,13 +87,13 @@ export default function createBashTool(sandbox: Sandbox, needsApproval: (input: 
         input: {
             command: string;
         };
-        output: unknown;
+        output: string;
     }) => import("@ai-sdk/provider-utils").ToolResultOutput | PromiseLike<import("@ai-sdk/provider-utils").ToolResultOutput>;
 } & {
-    outputSchema?: import("ai").FlexibleSchema<unknown>;
+    outputSchema?: import("ai").FlexibleSchema<string>;
     execute: import("ai").ToolExecuteFunction<{
         command: string;
-    }, unknown, NoInfer<import("@ai-sdk/provider-utils").Context>>;
+    }, string, NoInfer<import("@ai-sdk/provider-utils").Context>>;
 } & {
     description?: string | ((options: {
         context: NoInfer<import("@ai-sdk/provider-utils").Context>;
@@ -114,7 +114,7 @@ export default function createBashTool(sandbox: Sandbox, needsApproval: (input: 
 } & {
     execute: import("ai").ToolExecuteFunction<{
         command: string;
-    }, unknown, NoInfer<import("@ai-sdk/provider-utils").Context>>;
+    }, string, NoInfer<import("@ai-sdk/provider-utils").Context>>;
 }) | ({
     deferLoading?: boolean;
     title?: string;
@@ -141,13 +141,13 @@ export default function createBashTool(sandbox: Sandbox, needsApproval: (input: 
         input: {
             command: string;
         };
-        output: unknown;
+        output: string;
     }) => import("@ai-sdk/provider-utils").ToolResultOutput | PromiseLike<import("@ai-sdk/provider-utils").ToolResultOutput>;
 } & {
-    outputSchema?: import("ai").FlexibleSchema<unknown>;
+    outputSchema?: import("ai").FlexibleSchema<string>;
     execute: import("ai").ToolExecuteFunction<{
         command: string;
-    }, unknown, NoInfer<import("@ai-sdk/provider-utils").Context>>;
+    }, string, NoInfer<import("@ai-sdk/provider-utils").Context>>;
 } & {
     type: 'provider';
     id: `${string}.${string}`;
@@ -161,7 +161,7 @@ export default function createBashTool(sandbox: Sandbox, needsApproval: (input: 
 } & {
     execute: import("ai").ToolExecuteFunction<{
         command: string;
-    }, unknown, NoInfer<import("@ai-sdk/provider-utils").Context>>;
+    }, string, NoInfer<import("@ai-sdk/provider-utils").Context>>;
 }) | ({
     deferLoading?: boolean;
     title?: string;
@@ -188,13 +188,13 @@ export default function createBashTool(sandbox: Sandbox, needsApproval: (input: 
         input: {
             command: string;
         };
-        output: unknown;
+        output: string;
     }) => import("@ai-sdk/provider-utils").ToolResultOutput | PromiseLike<import("@ai-sdk/provider-utils").ToolResultOutput>;
 } & {
-    outputSchema?: import("ai").FlexibleSchema<unknown>;
+    outputSchema?: import("ai").FlexibleSchema<string>;
     execute: import("ai").ToolExecuteFunction<{
         command: string;
-    }, unknown, NoInfer<import("@ai-sdk/provider-utils").Context>>;
+    }, string, NoInfer<import("@ai-sdk/provider-utils").Context>>;
 } & {
     type: 'provider';
     id: `${string}.${string}`;
@@ -208,7 +208,7 @@ export default function createBashTool(sandbox: Sandbox, needsApproval: (input: 
 } & {
     execute: import("ai").ToolExecuteFunction<{
         command: string;
-    }, unknown, NoInfer<import("@ai-sdk/provider-utils").Context>>;
+    }, string, NoInfer<import("@ai-sdk/provider-utils").Context>>;
 });
 export type ApprovalConfig = {
     mode: "interactive";
