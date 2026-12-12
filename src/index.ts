@@ -14,6 +14,7 @@ import type { SandboxLifecycle } from "./sanbox.js";
 import { addCacheControl } from "./cache.js";
 import createTaskTool from "./tools/SubagentTools/TaskTool.js";
 import createAskUserTool from "./tools/GeneralTools/AskUserTool.js";
+import createTodoTool from "./tools/GeneralTools/TodoTool.js";
 
 process.loadEnvFile();
 const cwd = resolve(process.cwd());
@@ -33,6 +34,7 @@ const TOOLS = {
   read: createReadTool(sandbox),
   grep: createGrepTool(sandbox),
   bash: createBashTool(sandbox, createApproval({ mode: "interactive" })),
+  todoTool: createTodoTool(),
   askUser: createAskUserTool(),
 };
 

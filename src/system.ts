@@ -17,7 +17,8 @@ export function buildSystemPrompt(ctx: PromptContext): string {
 
   instructions.push(`
     # Agency
-    - USE your tools. Read files, search code, run commands, then answer.
+    - Think and breakdown the task into sub-tasks that you think would help you reach the end goal.
+    - USE your tools. Create todo, read files, search code, run commands, then answer.
     - Do NOT explain what you WOULD do. Actually do it.
     - Available tools: ${ctx.toolNames.join(", ")}
     `);

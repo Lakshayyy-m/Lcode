@@ -1,4 +1,3 @@
-
 export const SAFE_PREFIXES = [
   "ls",
   "cat",
@@ -11,4 +10,6 @@ export const SAFE_PREFIXES = [
   "head",
   "tail",
   "wc",
+  "npm",
+  "node",
 ];

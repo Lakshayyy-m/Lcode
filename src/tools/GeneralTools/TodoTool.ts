@@ -7,64 +7,72 @@ type inMemoryTodo = {
     status: "new" | "in_progress" | "done";
   };
 };
-const inMemoryTodo: inMemoryTodo = {} as inMemoryTodo;
 
 export default function createTodoTool() {
+  const inMemoryTodo: inMemoryTodo = {} as inMemoryTodo;
+
   return tool({
-    inputSchema: z.object({
-      verb: z
-        .enum(["add", "start", "complete", "list"])
-        .default("add")
-        .describe("The interaction type you want to do with the to-do list"),
-      description: z
-        .string()
-        .min(3)
-        .describe("Description of the task to be added")
-        .optional(),
-      id: z
-        .string()
-        .describe("Id of the task you want to interact (start or complete)")
-        .optional(),
-    }),
+    inputSchema: z.discriminatedUnion("verb", [
+      z.object({
+        verb: z.literal("add"),
+        description: z.string().min(3),
+      }),
+      z.object({ verb: z.literal("start"), id: z.string() }),
+      z.object({ verb: z.literal("complete"), id: z.string() }),
+      z.object({ verb: z.literal("list") }),
+    ]),
     description: `
-  Create a todo list when the task to be performed is complex and involves multiple steps.
+  Track progress on a multi-step task. Keep exactly one task in_progress.
 
-  WHEN TO USE: Starting on a multi-step task.
+  A step can be defined as the logical break-down of the task so that it makes sense and is easier to implement and keep track of.
 
-  WHEN NOT TO USE: When the task to be performed can be done in a single step, or can be one shot.
+  WHEN TO USE: tasks that takes multiple steps to complete. Add the steps first, then start and complete them as you go.
+  WHEN NOT TO USE: work you can finish in one step.
+
+  EXAMPLES:
+  - { "verb": "add", "description": "Write the parser" } returns a new id, status "new"
+  - { "verb": "start", "id": "<id from add>" } status "in_progress". Fails if another task is already in_progress.
+  - { "verb": "complete", "id": "<id>" } status "done"
+  - { "verb": "list" } every task as id, description, and status
+
+  Use the id returned by add. Do not invent ids.
     `,
-    execute: async ({ verb, description, id }) => {
-      if (verb === "add") {
-        // create task with ID and add to inMemoryTodo
-        const id = crypto.randomUUID().slice(0, 8);
-        if (!description) {
-          return "A request to add a task must include a description.";
-        }
-        inMemoryTodo[id] = {
-          description,
-          status: "new",
-        };
-        return id;
+    execute: async (
+      input:
+        | { verb: "add"; description: string }
+        | { verb: "start"; id: string }
+        | { verb: "complete"; id: string }
+        | { verb: "list" },
+    ): Promise<string> => {
+      console.log("Using Todo Tool -----------------------");
+      console.table(inMemoryTodo);
+      const { verb } = input;
+      if (input.verb === "add") {
+        const { description } = input;
+        const taskId = crypto.randomUUID().slice(0, 8);
+        inMemoryTodo[taskId] = { description, status: "new" };
+        return `Task ${taskId} added.`;
       } else if (verb === "complete") {
-        if (!id) {
-          return "A request to complete a task must include an ID.";
-        }
+        const { id } = input;
         if (!inMemoryTodo[id]) {
           return `Task with ID ${id} not found.`;
         }
         inMemoryTodo[id].status = "done";
         return `Task ${id} completed.`;
       } else if (verb === "start") {
-        if (!id) {
-          return "A request to start a task must include an ID";
+        for (const [id, todo] of Object.entries(inMemoryTodo)) {
+          if (todo.status === "in_progress")
+            return `A task with ID ${id} is already in progress. Complete it first`;
         }
-
+        const { id } = input;
         if (!inMemoryTodo[id]) {
           return `Task with ID ${id} not found.`;
         }
-        for (let value of Object.values(inMemoryTodo)) {
-        }
         inMemoryTodo[id].status = "in_progress";
+
+        return `Task ${id} started.`;
+      } else {
+        return JSON.stringify(inMemoryTodo, null, 2);
       }
     },
   });
